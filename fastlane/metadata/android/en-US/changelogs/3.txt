@@ -1,0 +1,1 @@
+Widgets now switch to the new language right away. Small fixes to translations and to right-to-left text.

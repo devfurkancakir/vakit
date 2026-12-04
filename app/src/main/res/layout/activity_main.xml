@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- textDirection="locale": metnin yönü dilden gelir. Arapça/Urduca durum satırı Latin harfli yer adıyla
+     ("İstanbul: …") başladığında da sağdan sola dizilsin. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:fitsSystemWindows="true"
+    android:textDirection="locale">
 
     <LinearLayout
         android:layout_width="match_parent"

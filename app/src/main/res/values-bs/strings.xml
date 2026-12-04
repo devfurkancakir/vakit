@@ -38,7 +38,7 @@
     <string name="pin_qibla">Kibla (2×2)</string>
     <string name="status_no_place">Mjesto još nije izabrano.</string>
     <string name="status_not_downloaded">%1$s: vakti još nisu preuzeti. Aplikacija će pokušati ponovo kad budete na internetu.</string>
-    <string name="status_saved_until">%1$s: vakti su sačuvani do %2$s. Automatski se obnavljaju 7 dana prije isteka.</string>
+    <string name="status_saved_until">%1$s: vakti su sačuvani do %2$s i automatski se obnavljaju 7 dana prije isteka.</string>
     <string name="status_downloading">Preuzimanje vakata…</string>
     <string name="status_locating">Određivanje lokacije…</string>
     <string name="qibla_no_location">Još nema lokacije za smjer kible.</string>

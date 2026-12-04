@@ -60,7 +60,7 @@
     <string name="show_qibla">Mostrar la qibla</string>
     <string name="qibla_finding">Buscando la dirección…</string>
     <string name="qibla_widget_no_location">Obtén una ubicación en la app</string>
-    <string name="qibla_widget_hint">Ángulo de la qibla desde el norte</string>
+    <string name="qibla_widget_hint">Ángulo desde el norte</string>
     <string name="qibla_needle_desc">Flecha de la qibla</string>
     <string name="qibla_need_location">Obtén primero una ubicación en la app</string>
     <string name="qibla_no_sensor">Este dispositivo no tiene brújula</string>

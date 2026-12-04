@@ -55,6 +55,22 @@ class StringResourcesTest {
         }
     }
 
+    /** Kıble widget'ının ipucu tek satır: telefonda 24 harf sığıyor, daha uzunu "…" ile kesiliyordu. */
+    @Test fun kibleIpucuWidgetaSigar() {
+        for (lang in listOf("values") + languages) {
+            val hint = strings(lang).getValue("qibla_widget_hint")
+            assertTrue("$lang: \"$hint\" ${hint.length} harf", hint.length <= 24)
+        }
+    }
+
+    /** Bu dillerde tarih noktayla biter ("30. decembar 2026.", "30 декабря 2026 г."): ardından nokta gelirse çift olur. */
+    @Test fun noktaylaBitenTarihtenSonraNoktaYok() {
+        for (lang in listOf("values-bs", "values-ru")) {
+            val text = strings(lang).getValue("status_saved_until")
+            assertTrue("$lang: $text", !text.contains("%2\$s."))
+        }
+    }
+
     /** aapt kaçışsız kesme işaretini yutar ya da derlemeyi kırar: "widget'ta" -> "widget\'ta". */
     @Test fun kesmeIsaretleriKacisli() {
         for (lang in listOf("values") + languages) {
