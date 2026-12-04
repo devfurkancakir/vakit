@@ -24,8 +24,6 @@ import android.widget.Spinner
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
@@ -59,7 +57,10 @@ class MainActivity : Activity() {
         notifySwitch = findViewById(R.id.notify)
 
         countrySpinner.onItemSelectedListener = onSelect { countries.getOrNull(it)?.let { c -> loadCities(c.id) } }
-        citySpinner.onItemSelectedListener = onSelect { cities.getOrNull(it)?.let { c -> loadDistricts(c.id) } }
+        citySpinner.onItemSelectedListener = onSelect { i ->
+            val country = countries.getOrNull(countrySpinner.selectedItemPosition) ?: return@onSelect
+            cities.getOrNull(i)?.let { c -> loadDistricts(country.id, c.id) }
+        }
 
         findViewById<Button>(R.id.save).setOnClickListener { save() }
         findViewById<Button>(R.id.locate).setOnClickListener { locate() }
@@ -90,13 +91,13 @@ class MainActivity : Activity() {
 
     // ---- İlçe seçimi -------------------------------------------------------------------------
 
-    private fun loadCountries() = background({ Diyanet.countries() }) { list ->
+    private fun loadCountries() = background({ Diyanet.countries(turkish) }) { list ->
         countries = list
         countrySpinner.adapter = adapterOf(list)
         countrySpinner.setSelection(indexOf(list, store.place()?.countryId ?: Diyanet.TURKEY_ID))
     }
 
-    private fun loadCities(countryId: String) = background({ Diyanet.cities(countryId) }) { list ->
+    private fun loadCities(countryId: String) = background({ Diyanet.cities(countryId, turkish) }) { list ->
         cities = list
         citySpinner.adapter = adapterOf(list)
         citySpinner.setSelection(indexOf(list, store.place()?.cityId))
@@ -106,7 +107,8 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun loadDistricts(cityId: String) = background({ Diyanet.districts(cityId) }) { list ->
+    private fun loadDistricts(countryId: String, cityId: String) =
+        background({ Diyanet.districts(countryId, cityId, turkish) }) { list ->
         districts = list
         districtSpinner.adapter = adapterOf(list)
         districtSpinner.setSelection(indexOf(list, store.place()?.districtId))
@@ -117,11 +119,11 @@ class MainActivity : Activity() {
         val city = cities.getOrNull(citySpinner.selectedItemPosition)
         val district = districts.getOrNull(districtSpinner.selectedItemPosition)
         if (country == null || city == null || district == null) {
-            toast("Önce ilçe seçin")
+            toast(getString(R.string.toast_pick_district))
             return
         }
         store.savePlace(Store.Place(country.id, city.id, district.id, district.name))
-        statusText.text = "Vakitler indiriliyor…"
+        statusText.setText(R.string.status_downloading)
         background(
             work = { FetchJob.refresh(applicationContext) },
             onError = {
@@ -130,7 +132,7 @@ class MainActivity : Activity() {
             },
         ) {
             render()
-            toast("Kaydedildi")
+            toast(getString(R.string.toast_saved))
         }
     }
 
@@ -153,7 +155,7 @@ class MainActivity : Activity() {
     }
 
     private fun openNotificationSettings() {
-        toast("Vakit için bildirimlere izin verin")
+        toast(getString(R.string.toast_allow_notifications))
         startActivity(
             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName),
         )
@@ -187,15 +189,15 @@ class MainActivity : Activity() {
                 LocationManager.FUSED_PROVIDER
             lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) -> LocationManager.NETWORK_PROVIDER
             else -> {
-                toast("Konum servisi kapalı")
+                toast(getString(R.string.toast_location_off))
                 return
             }
         }
-        qiblaText.text = "Konum alınıyor…"
+        qiblaText.setText(R.string.status_locating)
         if (Build.VERSION.SDK_INT >= 30) {
             lm.getCurrentLocation(provider, null, mainExecutor) { loc ->
                 if (loc != null) onLocation(loc) else {
-                    toast("Konum alınamadı")
+                    toast(getString(R.string.toast_location_failed))
                     render()
                 }
             }
@@ -232,7 +234,7 @@ class MainActivity : Activity() {
                 Build.VERSION.SDK_INT >= 33 &&
                     !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) ->
                     openNotificationSettings()
-                else -> toast("Bildirim izni verilmedi")
+                else -> toast(getString(R.string.toast_notification_denied))
             }
         }
     }
@@ -243,17 +245,16 @@ class MainActivity : Activity() {
         val place = store.place()
         val last = store.lastDate()
         statusText.text = when {
-            place == null -> "Henüz ilçe seçilmedi."
-            last == null -> "${place.label}: vakitler henüz indirilmedi. İnternet gelince kendiliğinden denenecek."
-            else -> "${place.label}: vakitler ${last.format(DATE_FMT)} tarihine kadar kayıtlı. " +
-                "Bitmeye 7 gün kala kendiliğinden yenilenir."
+            place == null -> getString(R.string.status_no_place)
+            last == null -> getString(R.string.status_not_downloaded, place.label)
+            else -> getString(R.string.status_saved_until, place.label, Labels.dayMonthYear(this, last))
         }
 
         val loc = store.location()
         qiblaText.text = if (loc == null) {
-            "Kıble açısı için konum alınmadı."
+            getString(R.string.qibla_no_location)
         } else {
-            String.format(Locale.US, "Kıble açısı: %.1f° (kuzeyden saat yönünde)", Qibla.bearing(loc[0], loc[1]))
+            getString(R.string.qibla_bearing, Qibla.bearing(loc[0], loc[1]))
         }
 
         val needExact = Build.VERSION.SDK_INT >= 31 &&
@@ -269,7 +270,7 @@ class MainActivity : Activity() {
         if (mgr.isRequestPinAppWidgetSupported) {
             mgr.requestPinAppWidget(ComponentName(this, cls), null, null)
         } else {
-            toast("Ana ekrana uzun basıp Widget'lar menüsünden ekleyin")
+            toast(getString(R.string.toast_pin_manual))
         }
     }
 
@@ -281,7 +282,7 @@ class MainActivity : Activity() {
                 result
                     .onSuccess(done)
                     .onFailure {
-                        toast("Bağlantı hatası: ${it.message ?: it.javaClass.simpleName}")
+                        toast(getString(R.string.toast_connection_error, it.message ?: it.javaClass.simpleName))
                         onError(it)
                     }
             }
@@ -302,9 +303,11 @@ class MainActivity : Activity() {
 
     private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
 
+    /** Yer adları uygulamanın diline göre: Türkçeyse API'nin Türkçe adları, değilse İngilizceleri. */
+    private val turkish get() = Labels.isTurkish(this)
+
     private companion object {
         const val REQ_LOCATION = 1
         const val REQ_NOTIFY = 2
-        val DATE_FMT: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.forLanguageTag("tr"))
     }
 }

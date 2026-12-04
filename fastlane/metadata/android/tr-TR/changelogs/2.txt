@@ -1,0 +1,1 @@
+Vakit artık 13 dilde. Tarihler uygulamanın diline göre yazılır; uygulama Türkçe değilse Türkiye dışındaki yer adları İngilizce görünür. Berlin gibi yer adlarının yazımı düzeltildi.

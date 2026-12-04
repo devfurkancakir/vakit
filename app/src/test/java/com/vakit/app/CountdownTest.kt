@@ -14,9 +14,17 @@ class CountdownTest {
     private fun at(hhmmss: String) = LocalDateTime.of(2026, 12, 3, 0, 0).with(LocalTime.parse(hhmmss))
     private fun info(hhmmss: String) = Countdown.info(at(hhmmss), today, tomorrow)
 
+    // Labels'ın Türkçe metinleriyle aynı; Labels Android kaynaklarına bağlı olduğu için burada kopyası var.
+    private val names = listOf("İmsak", "Güneş", "Öğle", "İkindi", "Akşam", "Yatsı")
+
     /** Widget'ta görünen: sıradaki vakit, saati ve varsa kerahat yazısı. */
     private fun shown(hhmmss: String): String? = info(hhmmss)?.let { i ->
-        listOfNotNull("${Countdown.NAMES[i.nextIndex]} ${i.nextAt}", i.kerahatLabel).joinToString(" · ")
+        val kerahat = when {
+            i.kerahatAt != null -> "Kerahat ${i.kerahatAt.toLocalTime()}"
+            i.inKerahat -> "Kerahat vakti"
+            else -> null
+        }
+        listOfNotNull("${names[i.nextIndex]} ${i.nextAt}", kerahat).joinToString(" · ")
     }
 
     // Widget ve bildirim yalnızca nextChange anında yenilenir.

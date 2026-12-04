@@ -26,6 +26,17 @@ güncellenmez. Bunu önlemek için **Ayarlar → Uygulamalar → Vakit** içinde
 - **Pil tasarrufu → Kısıtlama yok**
 - **Otomatik başlatma → Açık**
 
+## Diller
+
+Uygulama ve mağaza metinleri 13 dilde: Türkçe, İngilizce, Almanca, Fransızca, Felemenkçe, Azerbaycan Türkçesi,
+Boşnakça, Arnavutça, Arapça, Rusça, İspanyolca, Endonezce ve Urduca. Uygulama telefonun dilini kullanır;
+Android 13 ve sonrasında **Ayarlar → Uygulamalar → Vakit → Dil** içinden ayrıca seçilebilir. Telefonun dili
+bunlardan biri değilse İngilizce görünür.
+
+Çeviri düzeltmeleri ve yeni diller memnuniyetle karşılanır. Uygulama metinleri
+`app/src/main/res/values-<dil>/strings.xml`, mağaza metinleri `fastlane/metadata/android/<dil>/` içinde.
+`./gradlew testDebugUnitTest` her dilde aynı anahtarların ve yer tutucuların bulunduğunu denetler.
+
 ## Kurulum
 
 En son APK'yı [Releases](https://github.com/devfurkancakir/vakit/releases) sayfasından indirip kurun.
@@ -65,8 +76,14 @@ yayınlanamaz.
 
 ## English
 
-Low-power Android widgets for Turkey's official (Diyanet) prayer times: a large countdown to the next prayer,
-the day's six times, a karahat warning before maghrib, an optional lock screen countdown and a qibla compass
-that uses sensors only for up to 60 seconds after a tap. No ads, accounts, analytics or tracking. Prayer times
-come from the unofficial ezanvakti.emushaf.net service; this app is not affiliated with Diyanet.
-Licensed under GPL-3.0.
+Low-power Android widgets for Turkey's official (Diyanet) prayer times, for places in Turkey and around the
+world: a large countdown to the next prayer, the day's six times, a makruh time warning before maghrib, an
+optional lock screen countdown and a qibla compass that uses sensors only for up to 60 seconds after a tap.
+No ads, accounts, analytics or tracking. Prayer times come from the unofficial ezanvakti.emushaf.net service;
+this app is not affiliated with Diyanet. Licensed under GPL-3.0.
+
+The app and its store listing are available in English, Turkish, German, French, Dutch, Azerbaijani, Bosnian,
+Albanian, Arabic, Russian, Spanish, Indonesian and Urdu. Translation fixes and new languages are welcome:
+app texts live in `app/src/main/res/values-<lang>/strings.xml`, store texts in
+`fastlane/metadata/android/<locale>/`. `./gradlew testDebugUnitTest` checks that every language has the same
+keys and placeholders.

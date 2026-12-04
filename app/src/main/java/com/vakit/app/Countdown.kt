@@ -7,19 +7,16 @@ import java.time.LocalTime
 /**
  * Sıradaki vakit ve kerahat durumu. Android'e bağlı değil; birim testleri doğrudan çalıştırır.
  * Kalan süreyi ekranda Chronometer kendisi sayar; burası yalnızca neye sayılacağını ve gösterilenin
- * ne zaman değişeceğini bulur.
+ * ne zaman değişeceğini bulur. Ekrandaki yazılar dile göre [Labels] içinde kurulur.
  *
  * Kerahat olarak yalnızca akşamdan önceki [KERAHAT_MIN] dakika sayılır
  * (Diyanet listesindeki Akşam saatinden geriye).
  */
 object Countdown {
     const val KERAHAT_MIN = 45L
-    const val KERAHAT_NOW = "Kerahat vakti"
 
-    val NAMES = arrayOf("İmsak", "Güneş", "Öğle", "İkindi", "Akşam", "Yatsı")
-
-    /** Geri sayım başlığı için: "İkindiye 1:52:10". */
-    val DATIVE = arrayOf("İmsaka", "Güneşe", "Öğleye", "İkindiye", "Akşama", "Yatsıya")
+    /** Vakit sırası: 0 imsak, 1 güneş, 2 öğle, 3 ikindi, 4 akşam, 5 yatsı. */
+    const val COUNT = 6
     private const val AKSAM = 4
 
     /**
@@ -35,14 +32,6 @@ object Countdown {
     ) {
         /** Gösterilenin değiştiği ilk an: kerahatin başlaması ya da sıradaki vaktin girmesi. */
         val nextChange: LocalDateTime get() = kerahatAt ?: nextAt
-
-        /** "Kerahat 16:58" (başlamadan önce), "Kerahat vakti" ya da null. */
-        val kerahatLabel: String?
-            get() = when {
-                kerahatAt != null -> "Kerahat ${kerahatAt.toLocalTime()}"
-                inKerahat -> KERAHAT_NOW
-                else -> null
-            }
     }
 
     /** O günün kerahat aralığı, [başlangıç, bitiş = akşam). */

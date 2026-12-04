@@ -1,0 +1,26 @@
+Vakit ofrece widgets de pantalla de inicio de bajo consumo con los horarios de oración de la Presidencia de Asuntos Religiosos de Turquía (Diyanet), para lugares de Turquía y de todo el mundo.
+
+<b>Horarios de oración y cuenta atrás (2×2)</b>
+Una gran cuenta atrás, segundo a segundo, hasta la próxima oración, con los seis horarios del día debajo. La próxima oración aparece resaltada.
+
+<b>Tiempo makruh</b>
+Los 45 minutos antes del Maghrib, en los que la oración es makruh: desde el Asr, su hora de inicio, y un aviso cuando empieza.
+
+<b>Cuenta atrás en la pantalla de bloqueo</b>
+Opcional: el tiempo que falta para la próxima oración, en una notificación en la pantalla de bloqueo.
+
+<b>Qibla (2×2)</b>
+La dirección de la qibla para la ubicación guardada. Un toque enciende la brújula durante 60 segundos como máximo y la flecha señala la qibla.
+
+<b>Bajo consumo</b>
+El teléfono cuenta los segundos por sí mismo. La app solo se ejecuta brevemente cuando empieza una oración, cuando comienza el tiempo makruh y a medianoche, y nunca despierta el teléfono. Los horarios se descargan aproximadamente una vez al mes.
+
+<b>Privacidad</b>
+Sin anuncios, cuentas, analíticas ni rastreo. La ubicación se obtiene una sola vez, solo al tocar el botón, y nunca sale del teléfono.
+
+<b>Idiomas</b>
+English, Türkçe, Deutsch, Français, Nederlands, Azərbaycanca, Bosanski, Shqip, العربية, Русский, Español, Bahasa Indonesia, اردو. Desde Android 13 puedes elegir el idioma de la app por separado en los ajustes del sistema.
+
+Xiaomi / HyperOS: para que el widget se actualice a su hora, en Ajustes → Aplicaciones → Vakit pon el ahorro de batería en «Sin restricciones» y activa el inicio automático.
+
+Los horarios proceden del servicio no oficial ezanvakti.emushaf.net, que ofrece los horarios de Diyanet. Vakit no está afiliado a Diyanet.

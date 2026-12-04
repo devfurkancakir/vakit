@@ -17,10 +17,8 @@ import android.widget.RemoteViews
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
-/** 2×2 vakit widget'ı: "İkindiye" üstte, ortada dev geri sayım, altında altı vakit. */
+/** 2×2 vakit widget'ı: "İkindiye" ("Until Asr") üstte, ortada dev geri sayım, altında altı vakit. */
 class PrayerBigWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) =
         PrayerUpdater.updateAll(context)
@@ -63,8 +61,8 @@ object PrayerUpdater {
     )
 
     private val COLS = intArrayOf(R.id.col0, R.id.col1, R.id.col2, R.id.col3, R.id.col4, R.id.col5)
+    private val NAMES = intArrayOf(R.id.name0, R.id.name1, R.id.name2, R.id.name3, R.id.name4, R.id.name5)
     private val TIMES = intArrayOf(R.id.time0, R.id.time1, R.id.time2, R.id.time3, R.id.time4, R.id.time5)
-    private val DAY = DateTimeFormatter.ofPattern("d MMMM", Locale.forLanguageTag("tr"))
     private const val AMBER = 0xFFFFD54F.toInt()
 
     fun updateAll(context: Context) {
@@ -110,21 +108,25 @@ object PrayerUpdater {
         )
         val info = s.info
         // Kerahat sol üstte yer adının yerinde, turuncu.
-        rv.setTextViewText(R.id.place, info?.kerahatLabel?.let(::amber) ?: s.place?.label ?: "Vakit")
+        val kerahat = info?.let { Labels.kerahat(context, it) }
+        rv.setTextViewText(R.id.place, kerahat?.let(::amber) ?: s.place?.label ?: context.getString(R.string.app_name))
         rv.setTextViewText(
             R.id.date,
             when {
-                s.times != null -> s.now.toLocalDate().format(DAY)
-                s.place == null -> "İlçe seçin"
-                else -> "İndiriliyor…"
+                s.times != null -> Labels.dayMonth(context, s.now.toLocalDate())
+                s.place == null -> context.getString(R.string.widget_pick_district)
+                else -> context.getString(R.string.widget_downloading)
             },
         )
-        for (i in 0 until 6) {
+        // Vakit adları da koddan: widget'ın tüm yazıları uygulamanın o anki dilinde olsun.
+        val names = Labels.prayerNames(context)
+        for (i in 0 until Countdown.COUNT) {
+            rv.setTextViewText(NAMES[i], names[i])
             rv.setTextViewText(TIMES[i], s.times?.get(i)?.toString() ?: "--:--")
             rv.setInt(COLS[i], "setBackgroundResource", if (i == s.next) R.drawable.bg_highlight else 0)
         }
 
-        rv.setTextViewText(R.id.next_label, info?.let { Countdown.DATIVE[it.nextIndex] } ?: "")
+        rv.setTextViewText(R.id.next_label, info?.let { Labels.nextLabel(context, it.nextIndex) } ?: "")
         // Saniyeleri ana ekran kendisi sayar. Veri yokken sayaç yerine aynı görünüşte düz yazı çıkar.
         if (info != null) {
             rv.setChronometer(R.id.countdown, elapsedBase(info.nextAt), null, true)

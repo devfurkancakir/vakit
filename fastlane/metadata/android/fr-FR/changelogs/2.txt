@@ -1,0 +1,1 @@
+Vakit est maintenant disponible en 13 langues. Les dates suivent la langue de l'application, et hors de Turquie les noms de lieux s'affichent en anglais si l'application n'est pas en turc. L'orthographe des noms de lieux comme Berlin est corrigée.

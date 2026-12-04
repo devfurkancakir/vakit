@@ -93,11 +93,11 @@ class QiblaService : Service(), SensorEventListener {
             return START_NOT_STICKY
         }
 
-        val loc = Store(this).location() ?: return fail("Önce uygulamadan konum alın")
+        val loc = Store(this).location() ?: return fail(getString(R.string.qibla_need_location))
         val sm = getSystemService(SensorManager::class.java)
         val sensor = sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
             ?: sm.getDefaultSensor(Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR)
-            ?: return fail("Bu cihazda pusula sensörü yok")
+            ?: return fail(getString(R.string.qibla_no_sensor))
 
         qibla = Qibla.bearing(loc[0], loc[1])
         // Sensör manyetik kuzeyi verir; kıble açısı gerçek kuzeye göre. Türkiye'de fark ~5-6°.
@@ -149,9 +149,9 @@ class QiblaService : Service(), SensorEventListener {
 
         val off = min(needle, 360.0 - needle)
         val status = when {
-            lowAccuracy -> "Telefonu havada 8 çizerek kalibre edin"
-            off <= ALIGNED_DEG -> "✓ Kıble yönündesiniz"
-            else -> "Oku üstteki işarete getirin"
+            lowAccuracy -> getString(R.string.qibla_calibrate)
+            off <= ALIGNED_DEG -> getString(R.string.qibla_aligned)
+            else -> getString(R.string.qibla_turn)
         }
 
         val now = SystemClock.uptimeMillis()
@@ -231,7 +231,7 @@ class QiblaService : Service(), SensorEventListener {
     private fun goForeground() {
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "Kıble pusulası", NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CHANNEL_ID, getString(R.string.channel_qibla), NotificationManager.IMPORTANCE_LOW),
         )
         val stop = PendingIntent.getForegroundService(
             this,
@@ -241,11 +241,15 @@ class QiblaService : Service(), SensorEventListener {
         )
         val notification = Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notif)
-            .setContentTitle("Kıble pusulası açık")
-            .setContentText("En geç ${AUTO_STOP_MS / 1000} sn içinde kendiliğinden kapanır")
+            .setContentTitle(getString(R.string.qibla_running_title))
+            .setContentText(getString(R.string.qibla_running_text, (AUTO_STOP_MS / 1000).toInt()))
             .setOngoing(true)
             .addAction(
-                Notification.Action.Builder(Icon.createWithResource(this, R.drawable.ic_notif), "Durdur", stop).build(),
+                Notification.Action.Builder(
+                    Icon.createWithResource(this, R.drawable.ic_notif),
+                    getString(R.string.stop),
+                    stop,
+                ).build(),
             )
             .build()
         if (Build.VERSION.SDK_INT >= 34) {

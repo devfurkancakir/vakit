@@ -1,0 +1,26 @@
+Vakit bietet stromsparende Widgets für den Startbildschirm mit den Gebetszeiten des türkischen Präsidiums für Religionsangelegenheiten (Diyanet) – für Orte in der Türkei und weltweit.
+
+<b>Gebetszeiten und Countdown (2×2)</b>
+Ein großer Countdown im Sekundentakt bis zum nächsten Gebet, darunter die sechs Zeiten des Tages. Das nächste Gebet ist hervorgehoben.
+
+<b>Makruh-Zeit</b>
+Die 45 Minuten vor Maghrib, in denen das Gebet makruh ist: ab Asr ihr Beginn, danach ein Hinweis, sobald sie anfängt.
+
+<b>Countdown auf dem Sperrbildschirm</b>
+Optional: die verbleibende Zeit bis zum nächsten Gebet als Benachrichtigung auf dem Sperrbildschirm.
+
+<b>Qibla (2×2)</b>
+Die Qibla-Richtung für den gespeicherten Standort. Ein Tippen schaltet den Kompass für höchstens 60 Sekunden ein, und der Pfeil zeigt zur Qibla.
+
+<b>Stromsparend</b>
+Die Sekunden zählt das Telefon selbst. Die App läuft nur kurz, wenn eine Gebetszeit beginnt, wenn die Makruh-Zeit anfängt und um Mitternacht, und weckt das Telefon nie. Die Zeiten werden etwa einmal im Monat geladen.
+
+<b>Datenschutz</b>
+Keine Werbung, keine Konten, keine Analyse, kein Tracking. Der Standort wird nur einmal beim Tippen auf die Schaltfläche ermittelt und verlässt das Telefon nie.
+
+<b>Sprachen</b>
+English, Türkçe, Deutsch, Français, Nederlands, Azərbaycanca, Bosanski, Shqip, العربية, Русский, Español, Bahasa Indonesia, اردو. Ab Android 13 lässt sich die Sprache der App in den Systemeinstellungen separat wählen.
+
+Xiaomi / HyperOS: Damit das Widget pünktlich aktualisiert wird, unter Einstellungen → Apps → Vakit den Energiesparmodus auf „Keine Einschränkungen“ stellen und Autostart einschalten.
+
+Die Gebetszeiten stammen vom inoffiziellen Dienst ezanvakti.emushaf.net, der die Zeiten von Diyanet bereitstellt. Vakit steht in keiner Verbindung zu Diyanet.

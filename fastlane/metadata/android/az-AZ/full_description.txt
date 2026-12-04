@@ -1,0 +1,26 @@
+Vakit Türkiyə Diyanət İşləri Başkanlığının (Diyanet) namaz vaxtları üçün az enerji sərf edən əsas ekran vidcetləri təqdim edir; Türkiyədəki və dünyanın hər yerindəki məkanlar üçün.
+
+<b>Namaz vaxtları və geri sayım (2×2)</b>
+Növbəti namaza qədər saniyəbəsaniyə böyük geri sayım, altında günün altı vaxtı. Növbəti namaz vurğulanır.
+
+<b>Kərahət vaxtı</b>
+Məğribdən əvvəlki 45 dəqiqəlik kərahət vaxtı: əsrdən etibarən başlama saatı, başlayanda xəbərdarlıq.
+
+<b>Kilid ekranında geri sayım</b>
+İstəyə bağlı: növbəti namaza qalan vaxt kilid ekranında bildiriş kimi görünür.
+
+<b>Qiblə (2×2)</b>
+Saxlanılmış məkana görə qiblə istiqaməti. Toxunanda kompas ən çox 60 saniyə açılır və ox qibləni göstərir.
+
+<b>Az enerji</b>
+Saniyələri telefon özü sayır. Tətbiq yalnız namaz vaxtı girəndə, kərahət başlayanda və gecəyarısı qısa müddət işləyir, telefonu heç vaxt oyatmır. Vaxtlar təxminən ayda bir dəfə yüklənir.
+
+<b>Məxfilik</b>
+Reklam, hesab, analitika və izləmə yoxdur. Məkan yalnız düyməyə toxunanda bir dəfə təyin olunur və telefondan çıxmır.
+
+<b>Dillər</b>
+English, Türkçe, Deutsch, Français, Nederlands, Azərbaycanca, Bosanski, Shqip, العربية, Русский, Español, Bahasa Indonesia, اردو. Android 13 və sonrakı versiyalarda tətbiqin dilini sistem ayarlarında ayrıca seçə bilərsiniz.
+
+Xiaomi / HyperOS: vidcetin vaxtında yenilənməsi üçün Ayarlar → Tətbiqlər → Vakit bölməsində enerjiyə qənaəti "Məhdudiyyət yoxdur" edin və avtomatik başlatmanı açın.
+
+Namaz vaxtları Diyanetin vaxtlarını təqdim edən qeyri-rəsmi ezanvakti.emushaf.net xidmətindən götürülür. Vakit Diyanetlə əlaqəli deyil.

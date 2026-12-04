@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Diziler her dil için ayrı yazılmaz: öğeleri dile göre çevrilen metinlere bağlıdır. Sıra Countdown ile aynı. -->
+<resources>
+    <string-array name="prayer_names" translatable="false">
+        <item>@string/prayer_imsak</item>
+        <item>@string/prayer_gunes</item>
+        <item>@string/prayer_ogle</item>
+        <item>@string/prayer_ikindi</item>
+        <item>@string/prayer_aksam</item>
+        <item>@string/prayer_yatsi</item>
+    </string-array>
+
+    <string-array name="next_labels" translatable="false">
+        <item>@string/until_imsak</item>
+        <item>@string/until_gunes</item>
+        <item>@string/until_ogle</item>
+        <item>@string/until_ikindi</item>
+        <item>@string/until_aksam</item>
+        <item>@string/until_yatsi</item>
+    </string-array>
+</resources>

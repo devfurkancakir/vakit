@@ -1,8 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Varsayılan dil İngilizce: cihaz dili desteklenmiyorsa bunlar görünür. Türkçesi values-tr içinde. -->
 <resources>
-    <string name="app_name">Vakit</string>
-    <string name="prayer_big_widget_name">Namaz vakitleri ve geri sayım</string>
-    <string name="prayer_big_widget_desc">Sıradaki vakte tüm genişlikte dev geri sayım; altında altı vakit</string>
-    <string name="qibla_widget_name">Kıble</string>
-    <string name="qibla_widget_desc">Düğmeye basınca kısa süre kıble yönünü gösterir</string>
+    <string name="app_name" translatable="false">Vakit</string>
+
+    <!-- Widget seçicisi -->
+    <string name="prayer_big_widget_name">Prayer times and countdown</string>
+    <string name="prayer_big_widget_desc">A large countdown to the next prayer, with the day\'s six times below</string>
+    <string name="qibla_widget_name">Qibla</string>
+    <string name="qibla_widget_desc">Shows the qibla direction for a short time when you tap the button</string>
+
+    <!-- Diyanet'in altı vakti; widget'taki sırayla. -->
+    <string name="prayer_imsak">Fajr</string>
+    <string name="prayer_gunes">Sunrise</string>
+    <string name="prayer_ogle">Dhuhr</string>
+    <string name="prayer_ikindi">Asr</string>
+    <string name="prayer_aksam">Maghrib</string>
+    <string name="prayer_yatsi">Isha</string>
+
+    <!-- Geri sayımın üstündeki başlık: sıradaki vakte kalan süre. -->
+    <string name="until_imsak">Until Fajr</string>
+    <string name="until_gunes">Until sunrise</string>
+    <string name="until_ogle">Until Dhuhr</string>
+    <string name="until_ikindi">Until Asr</string>
+    <string name="until_aksam">Until Maghrib</string>
+    <string name="until_yatsi">Until Isha</string>
+
+    <!-- Akşamdan önceki 45 dakikalık kerahat vakti. %1$s: başlangıç saati (16:58). -->
+    <string name="kerahat_at">Makruh from %1$s</string>
+    <string name="kerahat_now">Makruh time</string>
+
+    <!-- Vakit widget'ı, tarih yerinde -->
+    <string name="widget_pick_district">Pick a district</string>
+    <string name="widget_downloading">Downloading…</string>
+
+    <!-- Uygulama ekranı -->
+    <string name="section_times">Prayer times (Diyanet)</string>
+    <string name="label_country">Country</string>
+    <string name="label_city">City</string>
+    <string name="label_district">District</string>
+    <string name="save">Save and download times</string>
+    <string name="exact_note">Without the exact alarm permission, the widget and the notification may update up to 10 minutes late when a prayer time begins, and the countdown may go below zero meanwhile. With it they update right on time, without waking the device.</string>
+    <string name="exact_button">Update right on time</string>
+    <string name="notify_switch">Countdown on the lock screen</string>
+    <string name="notify_note">Shows the time left until the next prayer as a notification. The phone counts the seconds itself; the app updates the notification only when a prayer time begins and when the makruh time starts.</string>
+    <string name="section_qibla">Qibla</string>
+    <string name="locate">Get my location</string>
+    <string name="locate_note">Your location is read once, only when you tap this button, and is never tracked in the background. The compass sensors run only after you tap the button on the widget, for at most 60 seconds.</string>
+    <string name="section_widgets">Widgets</string>
+    <string name="add_to_home">Add to the home screen:</string>
+    <string name="pin_big">Prayer times and countdown (2×2)</string>
+    <string name="pin_qibla">Qibla (2×2)</string>
+
+    <!-- %1$s: ilçe adı; %2$s: tarih -->
+    <string name="status_no_place">No district selected yet.</string>
+    <string name="status_not_downloaded">%1$s: prayer times have not been downloaded yet. The app will try again when you are online.</string>
+    <string name="status_saved_until">%1$s: prayer times saved until %2$s. They are renewed automatically 7 days before they run out.</string>
+    <string name="status_downloading">Downloading prayer times…</string>
+    <string name="status_locating">Getting your location…</string>
+    <string name="qibla_no_location">No location yet for the qibla direction.</string>
+    <!-- %1$.1f: kuzeyden saat yönünde derece -->
+    <string name="qibla_bearing">Qibla direction: %1$.1f° (clockwise from north)</string>
+
+    <string name="toast_pick_district">Pick a district first</string>
+    <string name="toast_saved">Saved</string>
+    <string name="toast_allow_notifications">Allow notifications for Vakit</string>
+    <string name="toast_location_off">Location services are off</string>
+    <string name="toast_location_failed">Could not get your location</string>
+    <string name="toast_notification_denied">Notification permission was not granted</string>
+    <string name="toast_pin_manual">Long-press the home screen and add it from the Widgets menu</string>
+    <!-- %1$s: hata ayrıntısı -->
+    <string name="toast_connection_error">Connection error: %1$s</string>
+
+    <!-- Bildirim kanalları -->
+    <string name="channel_countdown">Countdown</string>
+    <string name="channel_countdown_desc">Time left until the next prayer, on the lock screen</string>
+    <string name="channel_qibla">Qibla compass</string>
+
+    <!-- Kıble pusulası ve widget'ı -->
+    <string name="qibla_running_title">Qibla compass is on</string>
+    <!-- %1$d: saniye -->
+    <string name="qibla_running_text">Turns itself off within %1$d seconds</string>
+    <string name="stop">Stop</string>
+    <string name="show_qibla">Show qibla</string>
+    <string name="qibla_finding">Finding the direction…</string>
+    <string name="qibla_widget_no_location">Get a location in the app</string>
+    <string name="qibla_widget_hint">Qibla angle from north</string>
+    <string name="qibla_needle_desc">Qibla arrow</string>
+    <string name="qibla_need_location">Get a location in the app first</string>
+    <string name="qibla_no_sensor">This device has no compass sensor</string>
+    <string name="qibla_calibrate">Calibrate: move the phone in a figure 8</string>
+    <string name="qibla_aligned">✓ You are facing the qibla</string>
+    <string name="qibla_turn">Turn until the arrow points to the top mark</string>
 </resources>

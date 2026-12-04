@@ -1,0 +1,1 @@
+Vakit je sada dostupan na 13 jezika. Datumi prate jezik aplikacije, a nazivi mjesta izvan Turske prikazuju se na engleskom ako aplikacija nije na turskom. Ispravljeno je pisanje naziva mjesta kao što je Berlin.

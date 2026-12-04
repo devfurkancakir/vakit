@@ -22,8 +22,8 @@ android {
         applicationId = "io.github.devfurkancakir.vakit"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     signingConfigs {
@@ -35,6 +35,12 @@ android {
                 keyPassword = keystore.getProperty("keyPassword")
             }
         }
+    }
+
+    // values-* klasörlerinden locales_config.xml üretilir: Android 13+ ayarlarında uygulamaya ayrı dil seçilebilir.
+    // Varsayılan values/ klasörünün dili res/resources.properties içinde.
+    androidResources {
+        generateLocaleConfig = true
     }
 
     // APK'ya Google'ın şifreli bağımlılık bilgisi eklenmesin (F-Droid bunu kabul etmiyor). Paket (AAB) için açık kalır.
