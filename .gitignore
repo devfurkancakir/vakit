@@ -1,0 +1,13 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+.claude/
+
+# Yayın imzası: anahtar ve şifreleri asla depoya girmez.
+keystore.properties
+*.jks
+*.keystore

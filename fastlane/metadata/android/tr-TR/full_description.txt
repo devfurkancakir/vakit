@@ -1,0 +1,23 @@
+Vakit, Diyanet namaz vakitleri için az pil harcayan ana ekran widget'ları sunar.
+
+<b>Vakitler ve geri sayım (2×2)</b>
+Sıradaki vakte saniye saniye dev geri sayım, altında günün altı vakti. Sıradaki vakit vurgulanır.
+
+<b>Kerahat</b>
+Akşamdan önceki 45 dakikalık kerahat vakti: ikindiden itibaren başlangıç saati, girince uyarı.
+
+<b>Kilit ekranında geri sayım</b>
+İsteğe bağlı: sıradaki vakte kalan süre kilit ekranında bildirim olarak görünür.
+
+<b>Kıble (2×2)</b>
+Kayıtlı konuma göre kıble açısı. Düğmeye basınca pusula en fazla 60 saniye açılır ve ok kıbleyi gösterir.
+
+<b>Az pil</b>
+Saniyeleri telefon kendisi sayar. Uygulama yalnızca vakit girince, kerahat başlayınca ve gece yarısı kısa süre çalışır; telefonu uyandırmaz. Vakitler ayda bir indirilir.
+
+<b>Gizlilik</b>
+Reklam, hesap, analiz ya da takip yok. Konum yalnızca düğmeye basınca bir kez alınır ve telefondan çıkmaz.
+
+Vakitler, Diyanet İşleri Başkanlığı vakitlerini sunan resmi olmayan ezanvakti.emushaf.net servisinden alınır. Vakit, Diyanet İşleri Başkanlığı'nın resmi uygulaması değildir.
+
+Xiaomi / HyperOS: widget'ın vakit girişinde güncellenmesi için Ayarlar → Uygulamalar → Vakit içinde "Pil tasarrufu: Kısıtlama yok" ve "Otomatik başlatma: Açık" seçin.

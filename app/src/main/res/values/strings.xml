@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vakit</string>
+    <string name="prayer_big_widget_name">Namaz vakitleri ve geri sayım</string>
+    <string name="prayer_big_widget_desc">Sıradaki vakte tüm genişlikte dev geri sayım; altında altı vakit</string>
+    <string name="qibla_widget_name">Kıble</string>
+    <string name="qibla_widget_desc">Düğmeye basınca kısa süre kıble yönünü gösterir</string>
+</resources>

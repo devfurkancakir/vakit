@@ -1,0 +1,1 @@
+İlk sürüm: vakitler ve dev geri sayım widget'ı, kerahat uyarısı, kilit ekranında geri sayım, kıble widget'ı.

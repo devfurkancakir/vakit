@@ -1,0 +1,1 @@
+First release: prayer times and big countdown widget, karahat warning, lock screen countdown, qibla widget.

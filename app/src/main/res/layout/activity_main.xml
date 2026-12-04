@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Vakit"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Section"
+            android:text="Namaz vakitleri (Diyanet)" />
+
+        <TextView style="@style/Label" android:text="Ülke" />
+        <Spinner android:id="@+id/country" style="@style/Picker" />
+
+        <TextView style="@style/Label" android:text="Şehir" />
+        <Spinner android:id="@+id/city" style="@style/Picker" />
+
+        <TextView style="@style/Label" android:text="İlçe" />
+        <Spinner android:id="@+id/district" style="@style/Picker" />
+
+        <Button
+            android:id="@+id/save"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Kaydet ve vakitleri indir" />
+
+        <TextView
+            android:id="@+id/status"
+            style="@style/Note" />
+
+        <LinearLayout
+            android:id="@+id/exact_box"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/Note"
+                android:text="Tam alarm izni yok: vakit girince widget ve bildirim 10 dk'ya kadar geç yenilenebilir; o arada geri sayım eksiye düşebilir. İzin verirseniz tam vaktinde yenilenir; cihazı uyandırmaz." />
+
+            <Button
+                android:id="@+id/exact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tam zamanında güncellensin" />
+        </LinearLayout>
+
+        <Switch
+            android:id="@+id/notify"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="44dp"
+            android:text="Kilit ekranında geri sayım" />
+
+        <TextView
+            style="@style/Note"
+            android:text="Sıradaki vakte kalan süre bildirim olarak görünür. Saniyeleri telefon kendisi sayar; uygulama yalnızca vakit girince ve kerahat başlayınca bildirimi yeniler." />
+
+        <TextView
+            style="@style/Section"
+            android:text="Kıble" />
+
+        <TextView
+            android:id="@+id/qibla"
+            style="@style/Note"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/locate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Konumumu al" />
+
+        <TextView
+            style="@style/Note"
+            android:text="Konum yalnızca bu düğmeye basınca bir kez alınır, arka planda izlenmez. Pusula sensörleri sadece widget'taki düğmeye basınca, en fazla 60 sn açık kalır." />
+
+        <TextView
+            style="@style/Section"
+            android:text="Widget'lar" />
+
+        <TextView
+            style="@style/Note"
+            android:text="Ana ekrana ekle:" />
+
+        <Button
+            android:id="@+id/pin_big"
+            style="@style/PinButton"
+            android:text="Vakitler ve geri sayım (2×2)" />
+
+        <Button
+            android:id="@+id/pin_qibla"
+            style="@style/PinButton"
+            android:text="Kıble (2×2)" />
+
+    </LinearLayout>
+</ScrollView>
