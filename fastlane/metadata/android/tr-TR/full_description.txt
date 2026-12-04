@@ -1,4 +1,4 @@
-Vakit, Diyanet namaz vakitleri için az pil harcayan ana ekran widget'ları sunar.
+Vakit, Diyanet namaz vakitleri için az pil harcayan ana ekran widget'ları sunar; Türkiye'deki ve dünyanın dört bir yanındaki yerler için.
 
 <b>Vakitler ve geri sayım (2×2)</b>
 Sıradaki vakte saniye saniye dev geri sayım, altında günün altı vakti. Sıradaki vakit vurgulanır.
@@ -18,6 +18,9 @@ Saniyeleri telefon kendisi sayar. Uygulama yalnızca vakit girince, kerahat baş
 <b>Gizlilik</b>
 Reklam, hesap, analiz ya da takip yok. Konum yalnızca düğmeye basınca bir kez alınır ve telefondan çıkmaz.
 
-Vakitler, Diyanet İşleri Başkanlığı vakitlerini sunan resmi olmayan ezanvakti.emushaf.net servisinden alınır. Vakit, Diyanet İşleri Başkanlığı'nın resmi uygulaması değildir.
+<b>Diller</b>
+English, Türkçe, Deutsch, Français, Nederlands, Azərbaycanca, Bosanski, Shqip, العربية, Русский, Español, Bahasa Indonesia, اردو. Android 13 ve sonrasında uygulamanın dilini sistem ayarlarından ayrıca seçebilirsiniz.
 
 Xiaomi / HyperOS: widget'ın vakit girişinde güncellenmesi için Ayarlar → Uygulamalar → Vakit içinde "Pil tasarrufu: Kısıtlama yok" ve "Otomatik başlatma: Açık" seçin.
+
+Vakitler, Diyanet İşleri Başkanlığı vakitlerini sunan resmi olmayan ezanvakti.emushaf.net servisinden alınır. Vakit, Diyanet İşleri Başkanlığı'nın resmi uygulaması değildir.

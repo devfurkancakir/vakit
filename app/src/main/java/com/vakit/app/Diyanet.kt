@@ -20,14 +20,32 @@ object Diyanet {
     private val TR = Locale.forLanguageTag("tr")
 
     const val TURKEY_ID = "2"
+    private const val NORTHERN_CYPRUS_ID = "1"
 
     data class Item(val id: String, val name: String) {
         override fun toString() = name
     }
 
-    fun countries() = items("/ulkeler", "UlkeAdi", "UlkeID", pretty = false)
-    fun cities(countryId: String) = items("/sehirler/$countryId", "SehirAdi", "SehirID", pretty = true)
-    fun districts(cityId: String) = items("/ilceler/$cityId", "IlceAdi", "IlceID", pretty = true)
+    /**
+     * Ülke adları büyük harfle kalır. Uygulama Türkçe değilse API'nin İngilizce adları kullanılır
+     * ("ALMANYA" yerine "GERMANY").
+     */
+    fun countries(turkish: Boolean) = items("/ulkeler", if (turkish) "UlkeAdi" else "UlkeAdiEn", "UlkeID") { it }
+
+    fun cities(countryId: String, turkish: Boolean) =
+        items("/sehirler/$countryId", nameKey(countryId, turkish, "SehirAdi"), "SehirID") { titleCase(it, countryId) }
+
+    fun districts(countryId: String, cityId: String, turkish: Boolean) =
+        items("/ilceler/$cityId", nameKey(countryId, turkish, "IlceAdi"), "IlceID") { titleCase(it, countryId) }
+
+    /**
+     * Türkiye ve KKTC'de yer adları hep Türkçe (İngilizce alanı yalnızca harfleri sadeleştirilmiş hali:
+     * "BEYLIKDUZU"). Başka ülkelerde Türkçe olmayan arayüzde İngilizce adlar ("BOSNIA-HERZEGOVINA").
+     */
+    private fun nameKey(countryId: String, turkish: Boolean, key: String) =
+        if (turkish || isTurkishPlace(countryId)) key else key + "En"
+
+    private fun isTurkishPlace(countryId: String) = countryId == TURKEY_ID || countryId == NORTHERN_CYPRUS_ID
 
     /** Gün -> "imsak,güneş,öğle,ikindi,akşam,yatsı" (yaklaşık 30 gün). */
     fun times(districtId: String): Map<LocalDate, String> {
@@ -38,22 +56,35 @@ object Diyanet {
             val date = LocalDate.parse(o.getString("MiladiTarihKisa"), DATE)
             out[date] = KEYS.joinToString(",") { LocalTime.parse(o.getString(it)).toString() }
         }
-        if (out.isEmpty()) throw IOException("Boş yanıt")
+        if (out.isEmpty()) throw IOException("Empty response")
         return out
     }
 
-    private fun items(path: String, nameKey: String, idKey: String, pretty: Boolean): List<Item> {
+    private fun items(path: String, nameKey: String, idKey: String, display: (String) -> String): List<Item> {
         val arr = JSONArray(get(path))
         return List(arr.length()) { i ->
             val o = arr.getJSONObject(i)
-            val name = o.getString(nameKey)
-            Item(o.getString(idKey), if (pretty) titleCase(name) else name)
+            // İngilizce ad boş gelirse Türkçesi.
+            val name = o.optString(nameKey).ifBlank { o.getString(nameKey.removeSuffix("En")) }
+            Item(o.getString(idKey), display(name))
         }
     }
 
-    /** "ÜSKÜDAR" -> "Üsküdar" (Türkçe i/İ kurallarıyla). */
-    private fun titleCase(s: String) =
-        s.lowercase(TR).split(' ').joinToString(" ") { w -> w.replaceFirstChar { it.titlecase(TR) } }
+    /**
+     * "ÜSKÜDAR" -> "Üsküdar", "NORDRHEIN-WESTFALEN" -> "Nordrhein-Westfalen". Türkçe i/İ kuralları
+     * yalnızca Türkiye ve KKTC'deki adlara uygulanır; yoksa "BERLIN" "Berlın" olurdu.
+     */
+    internal fun titleCase(s: String, countryId: String): String {
+        val locale = if (isTurkishPlace(countryId)) TR else Locale.ROOT
+        val lower = (if (locale == TR) s else s.replace('İ', 'I')).lowercase(locale)
+        val out = StringBuilder(lower.length)
+        var startOfWord = true
+        for (c in lower) {
+            out.append(if (startOfWord) c.titlecase(locale) else c.toString())
+            startOfWord = c == ' ' || c == '-'
+        }
+        return out.toString()
+    }
 
     private fun get(path: String): String {
         val c = URL(BASE + path).openConnection() as HttpURLConnection

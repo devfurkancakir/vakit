@@ -1,0 +1,26 @@
+Vakit menyediakan widget layar utama yang hemat daya untuk jadwal salat dari Direktorat Urusan Agama Turki (Diyanet), untuk tempat di Turki dan di seluruh dunia.
+
+<b>Jadwal salat dan hitung mundur (2×2)</b>
+Hitung mundur besar per detik menuju salat berikutnya, dengan enam waktu hari ini di bawahnya. Salat berikutnya disorot.
+
+<b>Waktu makruh</b>
+45 menit sebelum Magrib, saat salat makruh: sejak Asar ditampilkan jam mulainya, lalu peringatan saat waktunya tiba.
+
+<b>Hitung mundur di layar kunci</b>
+Opsional: sisa waktu menuju salat berikutnya sebagai notifikasi di layar kunci.
+
+<b>Kiblat (2×2)</b>
+Arah kiblat untuk lokasi yang disimpan. Satu ketukan menyalakan kompas paling lama 60 detik dan panah menunjuk ke kiblat.
+
+<b>Hemat daya</b>
+Ponsel menghitung detiknya sendiri. Aplikasi hanya berjalan sebentar saat waktu salat masuk, saat waktu makruh dimulai, dan pada tengah malam, serta tidak pernah membangunkan ponsel. Jadwal diunduh kira-kira sebulan sekali.
+
+<b>Privasi</b>
+Tanpa iklan, akun, analitik, atau pelacakan. Lokasi hanya diambil sekali, saat Anda mengetuk tombol, dan tidak pernah keluar dari ponsel.
+
+<b>Bahasa</b>
+English, Türkçe, Deutsch, Français, Nederlands, Azərbaycanca, Bosanski, Shqip, العربية, Русский, Español, Bahasa Indonesia, اردو. Sejak Android 13 Anda dapat memilih bahasa aplikasi secara terpisah di pengaturan sistem.
+
+Xiaomi / HyperOS: agar widget diperbarui tepat waktu, di Setelan → Aplikasi → Vakit atur penghemat baterai ke "Tanpa batasan" dan aktifkan mulai otomatis.
+
+Jadwal salat diambil dari layanan tidak resmi ezanvakti.emushaf.net yang menyediakan jadwal Diyanet. Vakit tidak berafiliasi dengan Diyanet.

@@ -1,0 +1,26 @@
+Vakit nudi widgete za početni ekran koji malo troše bateriju, s vaktijom Predsjedništva za vjerske poslove Turske (Diyanet), za mjesta u Turskoj i širom svijeta.
+
+<b>Vaktija i odbrojavanje (2×2)</b>
+Veliko odbrojavanje u sekundama do sljedećeg namaza, a ispod šest vakata dana. Sljedeći vakat je istaknut.
+
+<b>Mekruh vrijeme</b>
+45 minuta prije akšama, kada je namaz mekruh: od ikindije vrijeme početka, a zatim upozorenje kad nastupi.
+
+<b>Odbrojavanje na zaključanom ekranu</b>
+Po želji: preostalo vrijeme do sljedećeg namaza kao obavještenje na zaključanom ekranu.
+
+<b>Kibla (2×2)</b>
+Smjer kible za sačuvanu lokaciju. Dodir uključuje kompas najviše 60 sekundi, a strelica pokazuje kiblu.
+
+<b>Mala potrošnja</b>
+Sekunde broji sam telefon. Aplikacija radi kratko samo kad nastupi vakat, kad počne mekruh vrijeme i u ponoć, i nikad ne budi telefon. Vakti se preuzimaju otprilike jednom mjesečno.
+
+<b>Privatnost</b>
+Bez reklama, računa, analitike i praćenja. Lokacija se određuje samo jednom, kad dodirnete dugme, i nikad ne napušta telefon.
+
+<b>Jezici</b>
+English, Türkçe, Deutsch, Français, Nederlands, Azərbaycanca, Bosanski, Shqip, العربية, Русский, Español, Bahasa Indonesia, اردو. Od Androida 13 jezik aplikacije možete posebno izabrati u postavkama sistema.
+
+Xiaomi / HyperOS: da bi se widget osvježavao na vrijeme, u Postavke → Aplikacije → Vakit postavite uštedu baterije na „Bez ograničenja“ i uključite automatsko pokretanje.
+
+Vakti dolaze s nezvanične usluge ezanvakti.emushaf.net, koja nudi vakte Diyaneta. Vakit nije povezan s Diyanetom.

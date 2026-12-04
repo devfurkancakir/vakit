@@ -41,14 +41,16 @@ object CountdownNotification {
             return false
         }
 
-        val key = "${info.nextAt}|${info.kerahatLabel}|$place"
+        val kerahatLabel = Labels.kerahat(context, info)
+        val title = "${Labels.prayerNames(context)[info.nextIndex]} ${info.nextAt.toLocalTime()}"
+        // Dil değişince de yeniden gönderilsin: anahtar görünen yazılardan kurulur.
+        val key = "${info.nextAt}|$title|$kerahatLabel|$place"
         if (key == lastKey && nm.activeNotifications.any { it.id == ID }) return true
 
-        createChannel(nm)
+        createChannel(context, nm)
 
-        val title = "${Countdown.NAMES[info.nextIndex]} ${info.nextAt.toLocalTime()}"
         val sub = SpannableStringBuilder(place ?: "")
-        info.kerahatLabel?.let { kerahat ->
+        kerahatLabel?.let { kerahat ->
             if (sub.isNotEmpty()) sub.append(" · ")
             // Kerahat girince turuncu; öncesinde yalnızca başlangıç saati.
             if (info.inKerahat) {
@@ -98,11 +100,16 @@ object CountdownNotification {
      * (SystemUI: hideSilentNotificationsOnLockscreen). Bu yüzden varsayılan önem, ama ses ve
      * titreşim yok. Kanalın önemi sonradan değiştirilemediği için ilk sürümün sessiz kanalı silinir.
      */
-    private fun createChannel(nm: NotificationManager) {
+    private fun createChannel(context: Context, nm: NotificationManager) {
         if (nm.getNotificationChannel(OLD_CHANNEL_ID) != null) nm.deleteNotificationChannel(OLD_CHANNEL_ID)
+        // Aynı kimlikle yeniden oluşturmak yalnızca adı ve açıklamayı günceller: dil değişince ayarlarda da değişir.
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "Geri sayım", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                description = "Kilit ekranında sıradaki vakte kalan süre"
+            NotificationChannel(
+                CHANNEL_ID,
+                context.getString(R.string.channel_countdown),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ).apply {
+                description = context.getString(R.string.channel_countdown_desc)
                 setSound(null, null)
                 enableVibration(false)
                 enableLights(false)

@@ -1,0 +1,1 @@
+Vakit tani është në 13 gjuhë. Datat ndjekin gjuhën e aplikacionit, dhe emrat e vendeve jashtë Turqisë shfaqen në anglisht kur aplikacioni nuk është në turqisht. U korrigjua shkrimi i emrave të vendeve si Berlin.

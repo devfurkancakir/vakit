@@ -26,7 +26,7 @@
             android:id="@+id/needle"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:contentDescription="Kıble oku"
+            android:contentDescription="@string/qibla_needle_desc"
             android:scaleType="fitCenter"
             android:src="@drawable/needle_rotate"
             android:visibility="invisible" />
@@ -50,7 +50,7 @@
         android:ellipsize="end"
         android:gravity="center"
         android:maxLines="1"
-        android:text="Kıble"
+        android:text="@string/qibla_widget_name"
         android:textColor="#B3FFFFFF"
         android:textSize="11sp" />
 
@@ -64,7 +64,7 @@
         android:maxLines="1"
         android:paddingTop="6dp"
         android:paddingBottom="6dp"
-        android:text="Kıbleyi göster"
+        android:text="@string/show_qibla"
         android:textColor="#FFFFFFFF"
         android:textSize="13sp"
         android:textStyle="bold" />

@@ -48,12 +48,13 @@ class QiblaWidget : AppWidgetProvider() {
             )
             rv.setOnClickPendingIntent(R.id.button, pi)
             rv.setOnClickPendingIntent(R.id.dial_frame, pi)
-            rv.setTextViewText(R.id.button, if (running) "Durdur" else "Kıbleyi göster")
+            rv.setTextViewText(R.id.button, context.getString(if (running) R.string.stop else R.string.show_qibla))
+            rv.setContentDescription(R.id.needle, context.getString(R.string.qibla_needle_desc))
 
             if (running) {
                 rv.setViewVisibility(R.id.needle, View.VISIBLE)
                 rv.setViewVisibility(R.id.center, View.GONE)
-                rv.setTextViewText(R.id.status, "Yön bulunuyor…")
+                rv.setTextViewText(R.id.status, context.getString(R.string.qibla_finding))
             } else {
                 val loc = Store(context).location()
                 rv.setViewVisibility(R.id.needle, View.INVISIBLE)
@@ -64,7 +65,9 @@ class QiblaWidget : AppWidgetProvider() {
                 )
                 rv.setTextViewText(
                     R.id.status,
-                    message ?: if (loc == null) "Uygulamadan konum alın" else "Kuzeye göre kıble açısı",
+                    message ?: context.getString(
+                        if (loc == null) R.string.qibla_widget_no_location else R.string.qibla_widget_hint,
+                    ),
                 )
             }
             return rv

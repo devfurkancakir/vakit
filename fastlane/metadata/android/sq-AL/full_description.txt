@@ -1,0 +1,26 @@
+Vakit ofron widgete për ekranin bazë që harxhojnë pak bateri, me kohët e namazit të Drejtorisë së Çështjeve Fetare të Turqisë (Diyanet), për vende në Turqi dhe anembanë botës.
+
+<b>Kohët e namazit dhe numërimi mbrapsht (2×2)</b>
+Numërim i madh mbrapsht, sekondë pas sekonde, deri te namazi i radhës, me gjashtë kohët e ditës poshtë. Namazi i radhës theksohet.
+
+<b>Koha e mekruhit</b>
+45 minutat para akshamit, kur namazi është mekruh: që nga ikindia ora e fillimit, pastaj një paralajmërim kur fillon.
+
+<b>Numërimi në ekranin e kyçjes</b>
+Sipas dëshirës: koha e mbetur deri te namazi i radhës si njoftim në ekranin e kyçjes.
+
+<b>Kibla (2×2)</b>
+Drejtimi i kibles për vendndodhjen e ruajtur. Një prekje e ndez busullën për 60 sekonda më së shumti dhe shigjeta tregon kiblen.
+
+<b>Pak bateri</b>
+Sekondat i numëron vetë telefoni. Aplikacioni punon shkurt vetëm kur hyn koha e namazit, kur fillon koha e mekruhit dhe në mesnatë, dhe nuk e zgjon kurrë telefonin. Kohët shkarkohen afërsisht një herë në muaj.
+
+<b>Privatësia</b>
+Pa reklama, llogari, analitikë apo gjurmim. Vendndodhja merret vetëm një herë, kur prekni butonin, dhe nuk del kurrë nga telefoni.
+
+<b>Gjuhët</b>
+English, Türkçe, Deutsch, Français, Nederlands, Azərbaycanca, Bosanski, Shqip, العربية, Русский, Español, Bahasa Indonesia, اردو. Që nga Android 13 gjuhën e aplikacionit mund ta zgjidhni veçmas te cilësimet e sistemit.
+
+Xiaomi / HyperOS: që widgeti të përditësohet në kohë, te Cilësimet → Aplikacionet → Vakit vendosni kursyesin e baterisë në "Pa kufizime" dhe ndizni nisjen automatike.
+
+Kohët merren nga shërbimi jozyrtar ezanvakti.emushaf.net, që ofron kohët e Diyanetit. Vakit nuk është i lidhur me Diyanetin.

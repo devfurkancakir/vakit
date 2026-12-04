@@ -1,10 +1,10 @@
-Vakit offers low-power home screen widgets for the prayer times of Turkey's Presidency of Religious Affairs (Diyanet). The interface is in Turkish.
+Vakit offers low-power home screen widgets for the prayer times of Turkey's Presidency of Religious Affairs (Diyanet), for places in Turkey and around the world.
 
 <b>Prayer times and countdown (2×2)</b>
 A large, second-by-second countdown to the next prayer, with the day's six times below. The next prayer is highlighted.
 
-<b>Karahat</b>
-The 45-minute karahat time before maghrib: its start time from asr on, and a warning once it begins.
+<b>Makruh time</b>
+The 45 minutes before maghrib, when prayer is makruh: its start time from asr on, and a warning once it begins.
 
 <b>Lock screen countdown</b>
 Optional: the time left until the next prayer, shown as a notification on the lock screen.
@@ -13,9 +13,14 @@ Optional: the time left until the next prayer, shown as a notification on the lo
 The qibla direction for the saved location. A tap turns on the compass for at most 60 seconds and the arrow points to the qibla.
 
 <b>Low power</b>
-The phone counts the seconds itself. The app runs briefly only when a prayer time begins, when karahat starts and at midnight, and never wakes the phone. Times are downloaded about once a month.
+The phone counts the seconds itself. The app runs briefly only when a prayer time begins, when the makruh time starts and at midnight, and never wakes the phone. Times are downloaded about once a month.
 
 <b>Privacy</b>
 No ads, accounts, analytics or tracking. Location is read once, only when you tap the button, and never leaves the phone.
+
+<b>Languages</b>
+English, Türkçe, Deutsch, Français, Nederlands, Azərbaycanca, Bosanski, Shqip, العربية, Русский, Español, Bahasa Indonesia, اردو. On Android 13 and later you can pick the app's language separately in the system settings.
+
+Xiaomi / HyperOS: for the widget to update on time, set battery saver to "No restrictions" and turn on autostart in Settings → Apps → Vakit.
 
 Prayer times come from the unofficial ezanvakti.emushaf.net service, which serves Diyanet's times. Vakit is not affiliated with Diyanet.

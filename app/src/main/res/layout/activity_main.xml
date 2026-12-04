@@ -13,21 +13,21 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Vakit"
+            android:text="@string/app_name"
             android:textSize="26sp"
             android:textStyle="bold" />
 
         <TextView
             style="@style/Section"
-            android:text="Namaz vakitleri (Diyanet)" />
+            android:text="@string/section_times" />
 
-        <TextView style="@style/Label" android:text="Ülke" />
+        <TextView style="@style/Label" android:text="@string/label_country" />
         <Spinner android:id="@+id/country" style="@style/Picker" />
 
-        <TextView style="@style/Label" android:text="Şehir" />
+        <TextView style="@style/Label" android:text="@string/label_city" />
         <Spinner android:id="@+id/city" style="@style/Picker" />
 
-        <TextView style="@style/Label" android:text="İlçe" />
+        <TextView style="@style/Label" android:text="@string/label_district" />
         <Spinner android:id="@+id/district" style="@style/Picker" />
 
         <Button
@@ -35,7 +35,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Kaydet ve vakitleri indir" />
+            android:text="@string/save" />
 
         <TextView
             android:id="@+id/status"
@@ -50,13 +50,13 @@
 
             <TextView
                 style="@style/Note"
-                android:text="Tam alarm izni yok: vakit girince widget ve bildirim 10 dk'ya kadar geç yenilenebilir; o arada geri sayım eksiye düşebilir. İzin verirseniz tam vaktinde yenilenir; cihazı uyandırmaz." />
+                android:text="@string/exact_note" />
 
             <Button
                 android:id="@+id/exact"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Tam zamanında güncellensin" />
+                android:text="@string/exact_button" />
         </LinearLayout>
 
         <Switch
@@ -65,15 +65,15 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:minHeight="44dp"
-            android:text="Kilit ekranında geri sayım" />
+            android:text="@string/notify_switch" />
 
         <TextView
             style="@style/Note"
-            android:text="Sıradaki vakte kalan süre bildirim olarak görünür. Saniyeleri telefon kendisi sayar; uygulama yalnızca vakit girince ve kerahat başlayınca bildirimi yeniler." />
+            android:text="@string/notify_note" />
 
         <TextView
             style="@style/Section"
-            android:text="Kıble" />
+            android:text="@string/section_qibla" />
 
         <TextView
             android:id="@+id/qibla"
@@ -84,29 +84,29 @@
             android:id="@+id/locate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Konumumu al" />
+            android:text="@string/locate" />
 
         <TextView
             style="@style/Note"
-            android:text="Konum yalnızca bu düğmeye basınca bir kez alınır, arka planda izlenmez. Pusula sensörleri sadece widget'taki düğmeye basınca, en fazla 60 sn açık kalır." />
+            android:text="@string/locate_note" />
 
         <TextView
             style="@style/Section"
-            android:text="Widget'lar" />
+            android:text="@string/section_widgets" />
 
         <TextView
             style="@style/Note"
-            android:text="Ana ekrana ekle:" />
+            android:text="@string/add_to_home" />
 
         <Button
             android:id="@+id/pin_big"
             style="@style/PinButton"
-            android:text="Vakitler ve geri sayım (2×2)" />
+            android:text="@string/pin_big" />
 
         <Button
             android:id="@+id/pin_qibla"
             style="@style/PinButton"
-            android:text="Kıble (2×2)" />
+            android:text="@string/pin_qibla" />
 
     </LinearLayout>
 </ScrollView>

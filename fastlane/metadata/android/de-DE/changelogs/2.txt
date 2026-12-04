@@ -1,0 +1,1 @@
+Vakit gibt es jetzt in 13 Sprachen. Datumsangaben folgen der Sprache der App, und Orte außerhalb der Türkei erscheinen auf Englisch, wenn die App nicht auf Türkisch eingestellt ist. Ortsnamen wie Berlin werden jetzt richtig geschrieben.

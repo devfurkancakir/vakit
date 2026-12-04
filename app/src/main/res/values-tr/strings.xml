@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_big_widget_name">Namaz vakitleri ve geri sayım</string>
+    <string name="prayer_big_widget_desc">Sıradaki vakte tüm genişlikte dev geri sayım; altında altı vakit</string>
+    <string name="qibla_widget_name">Kıble</string>
+    <string name="qibla_widget_desc">Düğmeye basınca kısa süre kıble yönünü gösterir</string>
+
+    <string name="prayer_imsak">İmsak</string>
+    <string name="prayer_gunes">Güneş</string>
+    <string name="prayer_ogle">Öğle</string>
+    <string name="prayer_ikindi">İkindi</string>
+    <string name="prayer_aksam">Akşam</string>
+    <string name="prayer_yatsi">Yatsı</string>
+
+    <string name="until_imsak">İmsaka</string>
+    <string name="until_gunes">Güneşe</string>
+    <string name="until_ogle">Öğleye</string>
+    <string name="until_ikindi">İkindiye</string>
+    <string name="until_aksam">Akşama</string>
+    <string name="until_yatsi">Yatsıya</string>
+
+    <string name="kerahat_at">Kerahat %1$s</string>
+    <string name="kerahat_now">Kerahat vakti</string>
+
+    <string name="widget_pick_district">İlçe seçin</string>
+    <string name="widget_downloading">İndiriliyor…</string>
+
+    <string name="section_times">Namaz vakitleri (Diyanet)</string>
+    <string name="label_country">Ülke</string>
+    <string name="label_city">Şehir</string>
+    <string name="label_district">İlçe</string>
+    <string name="save">Kaydet ve vakitleri indir</string>
+    <string name="exact_note">Tam alarm izni yok: vakit girince widget ve bildirim 10 dk\'ya kadar geç yenilenebilir; o arada geri sayım eksiye düşebilir. İzin verirseniz tam vaktinde yenilenir; cihazı uyandırmaz.</string>
+    <string name="exact_button">Tam zamanında güncellensin</string>
+    <string name="notify_switch">Kilit ekranında geri sayım</string>
+    <string name="notify_note">Sıradaki vakte kalan süre bildirim olarak görünür. Saniyeleri telefon kendisi sayar; uygulama yalnızca vakit girince ve kerahat başlayınca bildirimi yeniler.</string>
+    <string name="section_qibla">Kıble</string>
+    <string name="locate">Konumumu al</string>
+    <string name="locate_note">Konum yalnızca bu düğmeye basınca bir kez alınır, arka planda izlenmez. Pusula sensörleri sadece widget\'taki düğmeye basınca, en fazla 60 sn açık kalır.</string>
+    <string name="section_widgets">Widget\'lar</string>
+    <string name="add_to_home">Ana ekrana ekle:</string>
+    <string name="pin_big">Vakitler ve geri sayım (2×2)</string>
+    <string name="pin_qibla">Kıble (2×2)</string>
+
+    <string name="status_no_place">Henüz ilçe seçilmedi.</string>
+    <string name="status_not_downloaded">%1$s: vakitler henüz indirilmedi. İnternet gelince kendiliğinden denenecek.</string>
+    <string name="status_saved_until">%1$s: vakitler %2$s tarihine kadar kayıtlı. Bitmeye 7 gün kala kendiliğinden yenilenir.</string>
+    <string name="status_downloading">Vakitler indiriliyor…</string>
+    <string name="status_locating">Konum alınıyor…</string>
+    <string name="qibla_no_location">Kıble açısı için konum alınmadı.</string>
+    <string name="qibla_bearing">Kıble açısı: %1$.1f° (kuzeyden saat yönünde)</string>
+
+    <string name="toast_pick_district">Önce ilçe seçin</string>
+    <string name="toast_saved">Kaydedildi</string>
+    <string name="toast_allow_notifications">Vakit için bildirimlere izin verin</string>
+    <string name="toast_location_off">Konum servisi kapalı</string>
+    <string name="toast_location_failed">Konum alınamadı</string>
+    <string name="toast_notification_denied">Bildirim izni verilmedi</string>
+    <string name="toast_pin_manual">Ana ekrana uzun basıp Widget\'lar menüsünden ekleyin</string>
+    <string name="toast_connection_error">Bağlantı hatası: %1$s</string>
+
+    <string name="channel_countdown">Geri sayım</string>
+    <string name="channel_countdown_desc">Kilit ekranında sıradaki vakte kalan süre</string>
+    <string name="channel_qibla">Kıble pusulası</string>
+
+    <string name="qibla_running_title">Kıble pusulası açık</string>
+    <string name="qibla_running_text">En geç %1$d sn içinde kendiliğinden kapanır</string>
+    <string name="stop">Durdur</string>
+    <string name="show_qibla">Kıbleyi göster</string>
+    <string name="qibla_finding">Yön bulunuyor…</string>
+    <string name="qibla_widget_no_location">Uygulamadan konum alın</string>
+    <string name="qibla_widget_hint">Kuzeye göre kıble açısı</string>
+    <string name="qibla_needle_desc">Kıble oku</string>
+    <string name="qibla_need_location">Önce uygulamadan konum alın</string>
+    <string name="qibla_no_sensor">Bu cihazda pusula sensörü yok</string>
+    <string name="qibla_calibrate">Telefonu havada 8 çizerek kalibre edin</string>
+    <string name="qibla_aligned">✓ Kıble yönündesiniz</string>
+    <string name="qibla_turn">Oku üstteki işarete getirin</string>
+</resources>

@@ -1,0 +1,1 @@
+Vakit kini tersedia dalam 13 bahasa. Tanggal mengikuti bahasa aplikasi, dan nama tempat di luar Turki ditampilkan dalam bahasa Inggris jika aplikasi tidak berbahasa Turki. Penulisan nama tempat seperti Berlin diperbaiki.

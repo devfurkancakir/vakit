@@ -1,0 +1,1 @@
+Vakit ya está disponible en 13 idiomas. Las fechas siguen el idioma de la app, y fuera de Turquía los nombres de lugares se muestran en inglés si la app no está en turco. Se ha corregido la escritura de nombres de lugares como Berlin.

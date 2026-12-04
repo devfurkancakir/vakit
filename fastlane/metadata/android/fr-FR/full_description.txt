@@ -1,0 +1,26 @@
+Vakit propose des widgets d'écran d'accueil économes en énergie pour les horaires de prière de la Présidence des affaires religieuses de Turquie (Diyanet), pour des lieux en Turquie et dans le monde entier.
+
+<b>Heures de prière et compte à rebours (2×2)</b>
+Un grand compte à rebours, seconde par seconde, jusqu'à la prochaine prière, avec les six horaires du jour en dessous. La prochaine prière est mise en évidence.
+
+<b>Moment makrouh</b>
+Les 45 minutes avant le Maghrib, où la prière est makrouh : son heure de début dès l'Asr, puis un avertissement quand il commence.
+
+<b>Compte à rebours sur l'écran de verrouillage</b>
+En option : le temps restant avant la prochaine prière, dans une notification sur l'écran de verrouillage.
+
+<b>Qibla (2×2)</b>
+La direction de la qibla pour le lieu enregistré. Un appui active la boussole pendant 60 secondes au maximum et la flèche indique la qibla.
+
+<b>Économe en énergie</b>
+Le téléphone compte lui-même les secondes. L'application ne s'exécute brièvement qu'au début d'une prière, au début du moment makrouh et à minuit, et ne réveille jamais le téléphone. Les horaires sont téléchargés environ une fois par mois.
+
+<b>Confidentialité</b>
+Pas de publicité, de compte, de statistiques ni de pistage. La position n'est lue qu'une fois, quand vous touchez le bouton, et ne quitte jamais le téléphone.
+
+<b>Langues</b>
+English, Türkçe, Deutsch, Français, Nederlands, Azərbaycanca, Bosanski, Shqip, العربية, Русский, Español, Bahasa Indonesia, اردو. Depuis Android 13, la langue de l'application peut être choisie séparément dans les paramètres du système.
+
+Xiaomi / HyperOS : pour que le widget se mette à jour à l'heure, choisissez « Aucune restriction » pour l'économiseur de batterie et activez le démarrage automatique dans Paramètres → Applications → Vakit.
+
+Les horaires proviennent du service non officiel ezanvakti.emushaf.net, qui fournit les horaires de la Diyanet. Vakit n'est pas affilié à la Diyanet.

@@ -1,0 +1,1 @@
+Vakit is now available in 13 languages. Dates follow the app's language, and outside Turkey place names are shown in English unless the app is in Turkish. Place names such as Berlin are now spelled correctly.
