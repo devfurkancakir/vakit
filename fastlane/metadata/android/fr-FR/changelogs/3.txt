@@ -1,0 +1,1 @@
+Les widgets passent désormais immédiatement à la nouvelle langue. Petites corrections des traductions et des textes écrits de droite à gauche.

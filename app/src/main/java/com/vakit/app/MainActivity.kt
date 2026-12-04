@@ -14,6 +14,7 @@ import android.location.LocationManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.LocaleList
 import android.os.Looper
 import android.provider.Settings
 import android.view.View
@@ -45,6 +46,9 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Uygulamaya ayrı dil seçildiğinde çalışan süreçte varsayılan dil eski kalabiliyor; büyük harfli
+        // düğmeler onu kullandığı için İngilizcede "TİMES" çıkıyordu. Görünümler kurulmadan uygulamanın diline çekilir.
+        LocaleList.setDefault(resources.configuration.locales)
         setContentView(R.layout.activity_main)
         store = Store(this)
 

@@ -38,7 +38,7 @@
     <string name="pin_qibla">Кибла (2×2)</string>
     <string name="status_no_place">Место ещё не выбрано.</string>
     <string name="status_not_downloaded">%1$s: время намаза ещё не загружено. Приложение повторит попытку, когда появится интернет.</string>
-    <string name="status_saved_until">%1$s: время намаза сохранено до %2$s. Оно обновляется автоматически за 7 дней до окончания.</string>
+    <string name="status_saved_until">%1$s: время намаза сохранено до %2$s и обновляется автоматически за 7 дней до окончания.</string>
     <string name="status_downloading">Загрузка времени намаза…</string>
     <string name="status_locating">Определение местоположения…</string>
     <string name="qibla_no_location">Для направления киблы ещё нет местоположения.</string>

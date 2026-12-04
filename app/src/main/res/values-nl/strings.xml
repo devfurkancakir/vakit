@@ -60,7 +60,7 @@
     <string name="show_qibla">Qibla tonen</string>
     <string name="qibla_finding">Richting bepalen…</string>
     <string name="qibla_widget_no_location">Bepaal een locatie in de app</string>
-    <string name="qibla_widget_hint">Qibla-hoek vanaf het noorden</string>
+    <string name="qibla_widget_hint">Hoek vanaf het noorden</string>
     <string name="qibla_needle_desc">Qibla-pijl</string>
     <string name="qibla_need_location">Bepaal eerst een locatie in de app</string>
     <string name="qibla_no_sensor">Dit apparaat heeft geen kompassensor</string>

@@ -1,0 +1,1 @@
+Los widgets cambian ahora al nuevo idioma al instante. Pequeñas correcciones en las traducciones y en los textos que se escriben de derecha a izquierda.
